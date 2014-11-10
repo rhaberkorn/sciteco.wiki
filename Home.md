@@ -1,1 +1,3 @@
-Welcome to the sciteco wiki!
+Welcome to the SciTECO wiki.
+
+- [[Useful Macros]]
