@@ -1,5 +1,3 @@
-# Useful Macros
-
 Here you can put SciTECO macros that are neither suitable for the macro library that ships with SciTECO, nor for inclusion into the SciTECO language itself. These are typically macros you would add to your SciTECO profile (`~/.teco_ini`).
 Nevertheless you will find yourself writing many small macros for everyday use.
 If you catch yourself copying these macros over and over again, why not share them here?
@@ -15,7 +13,7 @@ When adding a macro to this page, please
 
 **Warning:** The macros on this page might require a recent Git revision of SciTECO. The existing SciTECO release is very outdated. In other words, you will have to build SciTECO yourself to use them.
 
-## Indent Code Block
+### Indent Code Block
 
 The following macro implements tab-indention of code blocks.
 
@@ -42,7 +40,7 @@ For instance, `10m#it` will indent the next 10 lines.
       Q.pJ
     }
 
-## Copy/Paste from X11 Clipboard
+### Copy/Paste from X11 Clipboard
 
 This is a wrapper around the `EC` and `EG` commands, allowing you to copy buffer contents into the X11 clipboard or paste the current X11 clipboard at the current position.
 
@@ -63,7 +61,7 @@ Naturally, if you copied into the X11 clipboard and rub out the macro call, SciT
       @EG.n'xclip -selection clipboard -in >/dev/null'
     ' }
 
-## Skip Function
+### Skip Function
 
 Jumps to the end of the next "function" - actually just to the end of the next pair of balanced curly braces. This is more or less sufficient in many languages that use curly braces for code blocks.
 
@@ -71,7 +69,7 @@ Jumps to the end of the next "function" - actually just to the end of the next p
       <@S"^E[{,}]" -A-^^{"=1|-'%.n"=1;'>
     ) ]_ /
 
-## Jump to next long line
+### Jump to next long line
 
 This macro is useful for finding the next line that exceeds 80 (display) characters - in case you want to break it into smaller lines.
 It leaves dot at the next best 81st column it finds.
@@ -82,7 +80,7 @@ It leaves dot at the next best 81st column it finds.
       ' L>
     }
 
-## Delete Camel-Cased Word
+### Delete Camel-Cased Word
 
 Deletes the next camel-cased word beginning at the current buffer position.
 E.g. if dot points to `fooBar`, it will delete `foo`.
@@ -91,7 +89,7 @@ E.g. if dot points to `fooBar`, it will delete `foo`.
       (<:D; 0A"W1;'>)
     }
 
-## Compress Command Line
+### Compress Command Line
 
 A command-line editing macro that when executed, compresses a sequence of repeating characters at the end of the command-line into a number followed by that character.
 It rubs out itself in the process. For instance if you have typed `cccccccccc` and then type `m#cm`, the c's are compressed to `10c`.
