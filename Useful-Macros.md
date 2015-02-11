@@ -15,11 +15,14 @@ When adding a macro to this page, please
 
 ### Indent Code Block
 
-The following macro implements tab-indention of code blocks.
+The following macro implements indention of code blocks.
 
-1. The first argument it pops from the stack is the number of lines to indent by one tab.
-   Negative values remove one level of indention.
-   It also handles removal of soft tabs (according to current Scintilla settings).
+1. The first argument it pops from the stack is the number of lines to indent.
+   Indention is done according to Scintilla's indention policy, i.e. by using
+   SciTECO's `^I` command.
+   Empty lines are left empty.
+   Negative values remove one level of indention, handling hard as well as
+   soft tabs.
    One is implied if the argument is missing.
 2. The second argument is a repeat count (default is 1).
 
