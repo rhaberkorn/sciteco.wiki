@@ -2,7 +2,7 @@ SciTECO Windows builds will also work in [Wine](https://www.winehq.org/).
 This is useful when cross-compiling, developing and debugging the Windows port under Linux.
 
 * The GTK+ port is completely untested on Windows (including Wine).
-* The [PDCurses/win32a](http://www.projectpluto.com/win32a.htm) port should work without additional precautions.
+* The [PDCurses/win32a](http://www.projectpluto.com/win32a.htm) port should work without additional precautions. You will however need to have `gspawn-win32-helper.exe` in the same directory as `sciteco.exe` instead of `gspawn-win32-helper-console.exe`, even though `sciteco.exe` is still linked as a console application for PDCurses/win32a.
 * ncurses for MinGW somewhat works. Setting `LINES` and `COLS` as described below is not necessary for that port. However, `endwin()` results in an unusable state. I cannot currently test whether this is also true in a native Windows environment.
 
 To run the win32 port (plain console mode application), you must launch the application using `wineconsole` and specify the `LINES` and `COLS` environment variables (may be a bug in Wine or PDCurses):
