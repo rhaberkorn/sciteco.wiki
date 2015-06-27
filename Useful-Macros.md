@@ -64,6 +64,49 @@ Naturally, if you copied into the X11 clipboard and rub out the macro call, SciT
       @EG.n'xclip -selection clipboard -in >/dev/null'
     ' }
 
+### Close Current XML Tag
+
+The following macro closes the current XML tag "automatically" taking XML comments and CDATA-sections into account. I doubt however that it implements all the lexical rules of XML.
+The macro takes no arguments and can be invoked by calling `m#</`.
+
+    @^U#</{
+      [_ .U.i @^U.n''
+      <
+        -@S'^N/>';
+        ! skip CDATA sections !
+        .-3,.:@S']]>'"S -@S'<![CDATA[' F< '
+        -@S'<'
+        ! skip comments !
+        0A-^^!"= F< '
+        0A-^^/"N-'%.l"<
+          .(@S'^E[ ,^I,>]'R.)X.n 1;
+        '
+      >
+      Q.iJ :Q.n"> @I'</^EQ.n>' '
+      ]_
+    }
+
+Here's a variant of the same functionality as a command line editing macro.
+Whenever you type `m#</`, the macro call at the end of the command line will be replaced with the insertion of the closing XML tag. If no appropriate tag could be found, it just rubs out the macro call.
+
+    @^U#</{
+      @^U.n''
+      <
+        -@S'^N/>';
+        ! skip CDATA sections !
+        .-3,.:@S']]>'"S -@S'<![CDATA[' F< '
+        -@S'<'
+        ! skip comments !
+        0A-^^!"= F< '
+        0A-^^/"N-'%.l"<
+          .(@S'^E[ ,^I,>]'R.)X.n 1;
+        '
+      >
+      { -3D
+        :Q.n"> @I'I</^EQ.n>^[' '
+      }
+    }
+
 ### Skip Function
 
 Jumps to the end of the next "function" - actually just to the end of the next pair of balanced curly braces. This is more or less sufficient in many languages that use curly braces for code blocks.
