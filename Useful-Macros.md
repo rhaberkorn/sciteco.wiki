@@ -76,6 +76,7 @@ Jumps to the end of the next "function" - actually just to the end of the next p
 
 This macro is useful for finding the next line that exceeds 80 (display) characters - in case you want to break it into smaller lines.
 It leaves dot at the next best 81st column it finds.
+Note that Scintilla also allows you to set up visual hints to highlight long lines using [`SCI_SETEDGEMODE`](http://www.scintilla.org/ScintillaDoc.html#SCI_SETEDGEMODE) and related messages.
 
     @^U#lc{ 
       <LR .@ES/SCI_GETCOLUMN//-80">
