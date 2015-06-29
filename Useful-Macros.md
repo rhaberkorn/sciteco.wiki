@@ -68,9 +68,8 @@ Naturally, if you copied into the X11 clipboard and rub out the macro call, SciT
 
 The following macro - invoked `m#mk` - simply runs `make` and saves its output (both stdout and stderr) in the global Q-Register "make.output". If `make` fails (usually caused by a compilation error), "make.output" is made the currently edited Q-Register so the errors are brought to your attention.
 
-Since SciTECO's current working directory is seldom the directory you want `make` to run in (and look for Makefiles), this macro runs `make` in the directory specified by the global Q-Register "make.dir". This is useful when building out-of-tree since there is no way to automatically determine the directory you want `make` to use. If "make.dir" is empty (the default), this macro will run `make` in the directory of the current buffer instead, which should be fine for in-tree builds most of the time. If not set `@EU[make.dir]'^EQ$'` or hack the macro :-). You could even make "make.dir" persistent per buffer session by saving it in a file alongside `.teco_session` (see `sessions.tes`)...
+Since SciTECO's current working directory is seldom the directory you want `make` to run in (and look for Makefiles), this macro runs `make` in the directory specified by the global Q-Register "make.dir". This is useful when building out-of-tree since there is no way to automatically determine the directory you want `make` to use. If "make.dir" is empty or undefined (the default), this macro will run `make` in the directory of the current buffer instead, which should be fine for in-tree builds most of the time. If not set `@EU[make.dir]'^EQ$'` or hack the macro :-). You could even make "make.dir" persistent per buffer session by saving it in a file alongside `.teco_session` (see `sessions.tes`)...
 
-    @^U[make.dir]''
     @^U#mk{ [$
       :Q[make.dir]">
         @FG'^EQ[make.dir]'
@@ -87,7 +86,7 @@ The following macro closes the current XML tag "automatically" taking XML commen
 The macro takes no arguments and can be invoked by calling `m#</`.
 
     @^U#</{
-      [_ .U.i @^U.n''
+      [_ .U.i
       <
         -@S'^N/>';
         ! skip CDATA sections !
@@ -107,7 +106,6 @@ Here's a variant of the same functionality as a command line editing macro.
 Whenever you type `m#</`, the macro call at the end of the command line will be replaced with the insertion of the closing XML tag. If no appropriate tag could be found, it just rubs out the macro call.
 
     @^U#</{
-      @^U.n''
       <
         -@S'^N/>';
         ! skip CDATA sections !
