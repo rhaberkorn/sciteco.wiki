@@ -64,6 +64,37 @@ Naturally, if you copied into the X11 clipboard and rub out the macro call, SciT
       @EG.n'xclip -selection clipboard -in >/dev/null'
     ' }
 
+### Reformat Code Block
+
+The following macro - invoked `m#cf` - wraps [ClangFormat](http://clang.llvm.org/docs/ClangFormat.html) to format a block of code according to various coding styles. _Dot_ is always left at the equivalent position in the code after the formatting procedure. The binary is expected to be called `clang-format-3.6`, although this can be changed easily in the macro's definition. The macro also expects [jq](https://stedolan.github.io/jq/) to be in the executable PATH - it is used for parsing JSON emitted by ClangFormat. There should be packages for both tools for your favorite Linux distribution.
+
+The coding style to use is specified by the global register `cf.style` (corresponding with ClangFormat's `-style` option). By default, a file `.clang-format` is looked up in all the parent directories to determine the settings, allowing you to add `.clang-format` files on a per-project basis. Using this scheme, default settings could for instance be placed in `~/.clang-format`.
+
+- With one argument, a block of code beginning at the current buffer position spanning a number of lines is reformatted. So `1m#cf` formats the next line, `0m#cf` formats the current line etc.
+- With two arguments a block of code specified by a character range is formatted.
+
+In other words, the semantics are compatible e.g. with the `K` or `X` commands.
+
+    @^U[cf.style]'file'
+    @^U#cf{
+      U.l "~
+        !* line range *!
+        .U.[offset] .@ES/LINEFROMPOSITION//+Q.l@ES/POSITIONFROMLINE//-.U.[length]
+        Q.[length]"< Q.[length]%.[offset]^[ -1*Q.[length]U.[length] '
+      |
+        !* char range *!
+        U.[offset] Q.l-Q.[offset]U.[length]
+      '
+      .U.[cursor]
+      :Q*"> @EU.[filename]'-assume-filename="^EQ*"' | @^U.[filename]'' '
+
+      H@EC'clang-format-3.6 -offset=^E\.[offset] -length=^E\.[length] -cursor=^E\.[cursor] ^EQ.[filename] -style="^EQ[cf.style]"'
+
+      !* first line contains new cursor (JSON-encoded) *!
+      J 1@EC'jq -r .Cursor' J\U.[cursor] K
+      Q.[cursor]J
+    }
+
 ### Build/Make Project
 
 The following macro - invoked `m#mk` - simply runs `make` and saves its output (both stdout and stderr) in the global Q-Register "make.output". If `make` fails (usually caused by a compilation error), "make.output" is made the currently edited Q-Register so the errors are brought to your attention.
