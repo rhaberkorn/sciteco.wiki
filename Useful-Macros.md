@@ -66,7 +66,7 @@ Naturally, if you copied into the X11 clipboard and rub out the macro call, SciT
 
 ### Reformat Code Block
 
-The following macro - invoked `m#cf` - wraps [ClangFormat](http://clang.llvm.org/docs/ClangFormat.html) to format a block of code according to various coding styles. _Dot_ is always left at the equivalent position in the code after the formatting procedure. The binary is expected to be called `clang-format-3.6`, although this can be changed easily in the macro's definition. The macro also expects [jq](https://stedolan.github.io/jq/) to be in the executable PATH - it is used for parsing JSON emitted by ClangFormat. There should be packages for both tools for your favorite Linux distribution.
+The following macro - invoked `m#cf` - wraps [ClangFormat](http://clang.llvm.org/docs/ClangFormat.html) to format a block of code according to various coding styles. _Dot_ is always left at the equivalent position in the code after the formatting procedure. The binary is expected to be called `clang-format-3.6`, although this can be changed easily in the macro's definition. The macro also expects [jq](https://stedolan.github.io/jq/) to be in the executable PATH - it is used for parsing JSON emitted by ClangFormat. There should be packages for both tools for your favorite Linux distribution and the macro should work on Windows and obscure systems as well.
 
 The coding style to use is specified by the global register `cf.style` (corresponding with ClangFormat's `-style` option). By default, a file `.clang-format` is looked up in all the parent directories to determine the settings, allowing you to add `.clang-format` files on a per-project basis. Using this scheme, default settings could for instance be placed in `~/.clang-format`.
 
@@ -86,13 +86,18 @@ In other words, the semantics are compatible e.g. with the `K` or `X` commands.
         U.[offset] Q.l-Q.[offset]U.[length]
       '
       .U.[cursor]
-      :Q*"> @EU.[filename]'-assume-filename="^EQ*"' | @^U.[filename]'' '
+      :Q*"> @EU.[filename]'-assume-filename=^E@*' | @^U.[filename]'' '
 
-      H@EC'clang-format-3.6 -offset=^E\.[offset] -length=^E\.[length] -cursor=^E\.[cursor] ^EQ.[filename] -style="^EQ[cf.style]"'
+      !* Get an UNIX98 shell emulation *!
+      EDU.e 0,128ED
+
+      H@EC'clang-format-3.6 -offset=^E\.[offset] -length=^E\.[length] -cursor=^E\.[cursor] ^EQ.[filename] -style=^E@[cf.style]'
 
       !* first line contains new cursor (JSON-encoded) *!
       J 1@EC'jq -r .Cursor' J\U.[cursor] K
       Q.[cursor]J
+
+      Q.eED
     }
 
 ### Build/Make Project
