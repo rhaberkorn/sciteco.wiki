@@ -43,26 +43,33 @@ For instance, `10m#it` will indent the next 10 lines.
       Q.pJ
     }
 
-### Copy/Paste from X11 Clipboard
+### Copy/Paste from Clipboard
 
-This is a wrapper around the `EC` and `EG` commands, allowing you to copy buffer contents into the X11 clipboard or paste the current X11 clipboard at the current position.
+This is a wrapper for SciTECO's built-in clipboard support including a fallback for platforms where SciTECO does not support clipboards natively. This is especially useful on ncurses, as SciTECO only supports clipboard operations for the XTerm terminal emulator.
+It allows you to copy buffer contents into the main/default system clipboard or paste the clipboard at the current position.
 
-It requires the [xclip](http://sourceforge.net/projects/xclip/) tool to be installed. Your Linux distribution probably has a package for `xclip`.
+It requires the [xclip](http://sourceforge.net/projects/xclip/) tool to be installed for the fallback case. Your Linux distribution probably has a package for `xclip`.
 
 - Without arguments, the current clipboard is pasted
 - With one argument, a range of lines is copied to the clipboard.
   Two arguments select a character range to be copied into the clipboard.
-  The arguments are passed through to the `EG` command in case you wonder.
+  The arguments are passed through to the `X` or `EG` commands in case you wonder.
   This form of the macro does not change the current document.
 
-Naturally, if you copied into the X11 clipboard and rub out the macro call, SciTECO **will not** restore the previous state of the clipboard.
+If clipboards are supported natively, rubbing out the macro call will indeed restore the original clipboard contents. This does **not** happen when the `xclip` fallback has to be used.
 
-    @^U#xc{ "~
-      @EC'xclip -selection clipboard -out'
-    |
-      ! EG will consume arguments on stack !
-      @EG.n'xclip -selection clipboard -in >/dev/null'
-    ' }
+    @^U#xc{
+      :Q~">
+        "~ G~ | X~ '
+      |
+        "~
+          @EC'xclip -selection clipboard -out'
+        |
+          ! EG will consume arguments on stack !
+          @EG.n'xclip -selection clipboard -in >/dev/null'
+        '
+      '
+    }
 
 ### Reformat Code Block
 
