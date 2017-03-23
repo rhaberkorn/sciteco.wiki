@@ -95,8 +95,8 @@ In other words, the semantics are compatible e.g. with the `K` or `X` commands.
       .U.[cursor]
       :Q*"> @EU.[filename]'-assume-filename=^E@*' | @^U.[filename]'' '
 
-      !* Get an UNIX98 shell emulation *!
-      EDU.e 0,128ED
+      !* Disable EOL-conversion in pipes and enable UNIX98 shell emulation *!
+      EDU.e 16,128ED
 
       H@EC'clang-format-3.6 -offset=^E\.[offset] -length=^E\.[length] -cursor=^E\.[cursor] ^EQ.[filename] -style=^E@[cf.style]'
 
