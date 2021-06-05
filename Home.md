@@ -1,4 +1,3 @@
 Welcome to the SciTECO wiki.
 
-- [[Useful Macros]]
-- [[Running the Win32 ports of SciTECO using Wine]]
+You are *encouraged* to add information on your own!
