@@ -1,5 +1,3 @@
-# Mac OS Support
-
 Thanks to Github's Workflow service, we now build SciTECO on a [recent OS X system](https://github.com/actions/virtual-environments/blob/main/images/macos/macos-10.15-Readme.md) as part of Continuous Integration.
 Unfortunately, there is still no full Mac OS testing and packaging.
 The reasons are as follows:
@@ -30,7 +28,7 @@ You can also [share your experience](https://github.com/rhaberkorn/sciteco/discu
 with running SciTECO on Mac or become a maintainer and be responsible for building
 and notarizing packages.**
 
-## Compiling on Mac OS
+# Compiling on Mac OS
 
 Anyway, you should be able to build SciTECO from source like on any other
 UNIX-like system.
