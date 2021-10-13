@@ -45,7 +45,7 @@ Clone and install SciTECO as usual from Git:
 
     git clone https://github.com/rhaberkorn/sciteco.git
     cd sciteco/
-    git submodule update --init --recursive
+    git submodule update --init
     autoreconf -i
     ./configure
     make
