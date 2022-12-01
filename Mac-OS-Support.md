@@ -1,19 +1,15 @@
 Thanks to Github's Workflow service, we now build SciTECO on a [recent OS X system](https://github.com/actions/virtual-environments/blob/main/images/macos/macos-10.15-Readme.md) as part of [Continuous Integration](https://github.com/rhaberkorn/sciteco/actions/workflows/ci.yml).
-Mac OS packages for ncurses are built every day as part of [Nightly Builds](https://github.com/rhaberkorn/sciteco/actions/workflows/nightly.yml). [Nightly builds can be downloaded here.](https://github.com/rhaberkorn/sciteco/releases/tag/nightly)
+Mac OS packages for ncurses are built every day as part of [Nightly Builds](https://github.com/rhaberkorn/sciteco/actions/workflows/nightly.yml). [Nightly builds can be downloaded here.](https://github.com/rhaberkorn/sciteco/releases/download/nightly/sciteco-curses_nightly_macos_x86_64.pkg)
 They should work at least on Mac OS 11 on x86_64.
 
 # Installation
 
-Mac OS packages currently require some manual steps to install.
-First unpack the tarball to the root of your system:
+Mac OS packages are currently not signed, so it may not be easy to install them.
+It has been reported to work via the command line as follows:
 
-    sudo tar -C / -xzf sciteco-curses_nightly_macos_x86_64.tar.gz
+    sudo installer -pkg sciteco-curses_nightly_macos_x86_64.pkg -target /
 
-The binaries are not signed and notarized, so you need to manually "de-quarantine" them:
-
-    xattr -d com.apple.quarantine /usr/local/bin/sciteco /usr/local/lib/sciteco/*
-
-SciTECO installations should behave like on any other UNIX system.
+SciTECO will be installed into `/usr/local` and should behave like on any other UNIX system.
 
 **The Mac OS port is still poorly tested.
 If SciTECO is working normally or if you have experience running these binaries on other versions of Mac OS, please [let everybody know about it](https://github.com/rhaberkorn/sciteco/discussions).**
