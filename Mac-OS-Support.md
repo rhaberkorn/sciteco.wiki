@@ -26,7 +26,7 @@ UNIX-like system.
 
 Install a few more dependencies using Homebrew:
 
-    brew install autoconf automake libtool glib
+    brew install autoconf automake libtool glib pkg-config
 
 Clone and install SciTECO as usual from Git:
 
