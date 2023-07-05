@@ -107,6 +107,60 @@ In other words, the semantics are compatible e.g. with the `K` or `X` commands.
       Q.eED
     }
 
+### Show what Git-commit Changed a Line
+
+This macro can be used to annotate the current buffer with commit information akin to [git-blame](https://git-scm.com/docs/git-blame).
+The shortened commit that changed a line will be shown in the margin next to the line number.
+
+Since SciTECO currently does not support margin setups via built-in commands, but only via `ES`,
+this will not undo the margins when being rubbed out.
+You can call `-M[git.blame]` to hide the corresponding margins.
+
+```
+@^U[git.blame]{
+  "~1'"S
+    !* Disable blame margins *!
+    3@ES/SETMARGINWIDTHN//$
+    4@ES/SETMARGINWIDTHN//$
+    $$
+  '
+
+  HX.b
+
+  !* Disable EOL-conversions and enable UNIX98 shell emulation *!
+  EDU.e 16,128ED
+  [*[_[$
+    @EQ*'' ZJ -@S'/' .,ZX.#bn 0,.X$
+    @EQ.b'' H@EC'git blame --incremental --contents - ^E@.#bn'
+
+    !* Shorten _some_ hash to get a minimal display size, taking Git settings into account.
+       This size should be sufficient for all other hashes as well. *!
+    @EG.[HEAD]'git rev-parse --short HEAD'
+
+    J< .-Z;
+      .U.h 2WC\U.s WC\U.l
+      Q.l< Q.h,Q.h+:Q.[HEAD]-1X.[margin.^E\.s] %.s>
+      @S'^Jfilename ' L
+    >
+  ]$]_]*
+  Q.eED
+
+  4,3@ES/SETMARGINTYPEN//$
+  33@ES/TEXTWIDTH/9/U.w
+  (:Q.[HEAD]-1)*Q.w,3@ES/SETMARGINWIDTHN//$
+  Q.w,4@ES/SETMARGINWIDTHN//$
+
+  1U.s <
+    :Q.[margin.^E\.s]:;
+    Q.s-1@ES/MARGINSETTEXT/^EQ.[margin.^E\.s]/$
+  %.s>
+}
+```
+
+**TODO:** If we do something analogous for Subversion and Mercurial, it might be a prime candidate for adoption
+into the standard library.
+It already contains some VCS integration in `sessions.tes`.
+
 ### Build/Make Project
 
 The following macro - invoked `m#mk` - simply runs `make` and saves its output (both stdout and stderr) in the global Q-Register "make.output". If `make` fails (usually caused by a compilation error), "make.output" is made the currently edited Q-Register so the errors are brought to your attention.
