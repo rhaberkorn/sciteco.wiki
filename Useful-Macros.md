@@ -161,6 +161,67 @@ You can call `-M[git.blame]` to hide the corresponding margins.
 into the standard library.
 It already contains some VCS integration in `sessions.tes`.
 
+### Spell Checker
+
+The following macro allows spell checking via [aspell](http://aspell.net/).
+Unknown words, which are not in the `aspell.dicts` dictionaries, are underlined with squiggles on Gtk or highlighted on Curses.
+
+Currently, it must always be invoked manually, ie. by typing `M#sp`.
+
+```
+@^U[aspell.dicts]"en"
+@^U#sp{
+  :Q[aspell.styles]-1"<
+    !* spellcheck everything *!
+    HX.b [* @EQ.b// J<@EI"^" :L;> ]*
+  |
+    !* spell check per style *!
+    :M[aspell.styles],-1:<"~1;'U.s (-U.[aspell.styles.^E\.s])>
+
+    !* Make sure that everything is already styled as we spell check per style: *!
+    Z,0@ES/COLOURISE//$
+
+    .U.d J @^U.b"^"
+    < .-Z"=1;' 0A-10"=
+      :@EU.b"^J^^"
+    |
+      .@ES/GETSTYLEINDEXAT//U.s
+      :Q.[aspell.styles.^E\.s]"F 0A | 32 ':@^U.b//
+    ' :C;>
+    Q.dJ
+  '
+
+  2@ES/SETINDICATORCURRENT//$
+  0EJ-1"=16|13',2@ES/INDICSETSTYLE//$
+  Z,0@ES/INDICATORCLEARRANGE//$
+
+  [* @EQ.b//
+    !* Disable EOL-conversions and enable UNIX98 shell emulation *!
+    EDU.e 16,128ED
+    H@EC"aspell -d ^E@[aspell.dicts] --dont-guess --dont-suggest --byte-offsets -a"
+    Q.eED
+
+    J < .-Z"=1;'
+      0A-10"=
+        %.l$
+      | 0A-^^#"= !* word not found *!
+        2C .U.w W .-Q.wU.w C\U.o
+        ]*
+          Q.w,(Q.l@ES/POSITIONFROMLINE//+Q.o-1)@ES/INDICATORFILLRANGE//$
+        [* @EQ.b//
+      ' '
+    :L;>
+  ]*
+}
+```
+
+You can set `aspell.styles` to restrict the spell checking to certain lexer states.
+For instance, the following enables spell checking only in plain text and strings when editing Troff source code. It could be set in an ED hook.
+
+    @^U[aspell.styles]"0,5"
+
+**TODO:** The spell checking macro should be invoked automatically, at least when saving documents.
+
 ### Build/Make Project
 
 The following macro - invoked `m#mk` - simply runs `make` and saves its output (both stdout and stderr) in the global Q-Register "make.output". If `make` fails (usually caused by a compilation error), "make.output" is made the currently edited Q-Register so the errors are brought to your attention.
