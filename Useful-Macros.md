@@ -168,6 +168,7 @@ Unknown words, which are not in the `aspell.dicts` dictionaries, are underlined 
 The `aspell.styles` registers restrict spell checking to individual lexer states.
 
 Currently, it must always be invoked manually, ie. by typing `M#sp`.
+Use `-M#sp` to clear all spell checking indicators.
 
 ```
 @^U[aspell.styles.2]"1,12"      !* python: all comments *!
@@ -176,6 +177,12 @@ Currently, it must always be invoked manually, ie. by typing `M#sp`.
 @^U[aspell.styles.137]"0,5"     !* troff: text and string arguments *!
 @^U[aspell.dicts]"en"
 @^U#sp{
+  "~1'U.s
+  2@ES/SETINDICATORCURRENT//$
+  0EJ-1"=16|13',2@ES/INDICSETSTYLE//$
+  Z,0@ES/INDICATORCLEARRANGE//$
+  Q.s"S $$ '
+
   @ES/GETLEXER//U.#lx
   :Q[aspell.styles.^E\.#lx]-1"<
     !* spellcheck everything *!
@@ -197,10 +204,6 @@ Currently, it must always be invoked manually, ie. by typing `M#sp`.
     Q.dJ
   '
 
-  2@ES/SETINDICATORCURRENT//$
-  0EJ-1"=16|13',2@ES/INDICSETSTYLE//$
-  Z,0@ES/INDICATORCLEARRANGE//$
-
   [* @EQ.b//
     !* Disable EOL-conversions and enable UNIX98 shell emulation *!
     EDU.e 16,128ED
@@ -221,7 +224,7 @@ Currently, it must always be invoked manually, ie. by typing `M#sp`.
 }
 ```
 
-**TODO:** It should be possible to invoke the spell checking macro automatically, at least when saving documents. It can also be significantly optimized.
+**TODO:** It should be possible to invoke the spell checking macro automatically, at least when saving documents. Still, even then, it would not be undoable unless we add proper SciTECO commands for manipulating the indicators. This macro can also be significantly optimized.
 
 ### Build/Make Project
 
