@@ -179,7 +179,7 @@ Use `-M#sp` to clear all spell checking indicators.
 @^U#sp{
   "~1'U.s
   2@ES/SETINDICATORCURRENT//$
-  0EJ-1"=16|13',2@ES/INDICSETSTYLE//$
+  0EJ-1"=8|13',2@ES/INDICSETSTYLE//$
   Z,0@ES/INDICATORCLEARRANGE//$
   Q.s"S $$ '
 
