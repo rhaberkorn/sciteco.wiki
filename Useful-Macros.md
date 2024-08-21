@@ -165,18 +165,24 @@ It already contains some VCS integration in `sessions.tes`.
 
 The following macro allows spell checking via [aspell](http://aspell.net/).
 Unknown words, which are not in the `aspell.dicts` dictionaries, are underlined with squiggles on Gtk or highlighted on Curses.
+The `aspell.styles` registers restrict spell checking to individual lexer states.
 
 Currently, it must always be invoked manually, ie. by typing `M#sp`.
 
 ```
+@^U[aspell.styles.2]"1,12"      !* python: all comments *!
+@^U[aspell.styles.3]"1,2"       !* cpp: all non-doc comments *!
+@^U[aspell.styles.15]"1,2,3"    !* lua: all comments *!
+@^U[aspell.styles.137]"0,5"     !* troff: text and string arguments *!
 @^U[aspell.dicts]"en"
 @^U#sp{
-  :Q[aspell.styles]-1"<
+  @ES/GETLEXER//U.#lx
+  :Q[aspell.styles.^E\.#lx]-1"<
     !* spellcheck everything *!
     HX.b [* @EQ.b// J<@EI"^" :L;> ]*
   |
     !* spell check per style *!
-    :M[aspell.styles],-1:<"~1;'U.s (-U.[aspell.styles.^E\.s])>
+    :M[aspell.styles.^E\.#lx],-1:<"~1;'U.s (-U.[styles.^E\.s])>
 
     !* Make sure that everything is already styled as we spell check per style: *!
     Z,0@ES/COLOURISE//$
@@ -186,7 +192,7 @@ Currently, it must always be invoked manually, ie. by typing `M#sp`.
       :@EU.b"^J^^"
     |
       .@ES/GETSTYLEINDEXAT//U.s
-      :Q.[aspell.styles.^E\.s]"F 0A | 32 ':@^U.b//
+      :Q.[styles.^E\.s]"F 0A | 32 ':@^U.b//
     ' :C;>
     Q.dJ
   '
@@ -215,12 +221,7 @@ Currently, it must always be invoked manually, ie. by typing `M#sp`.
 }
 ```
 
-You can set `aspell.styles` to restrict the spell checking to certain lexer states.
-For instance, the following enables spell checking only in plain text and strings when editing Troff source code. It could be set in an ED hook.
-
-    @^U[aspell.styles]"0,5"
-
-**TODO:** The spell checking macro should be invoked automatically, at least when saving documents.
+**TODO:** It should be possible to invoke the spell checking macro automatically, at least when saving documents. It can also be significantly optimized.
 
 ### Build/Make Project
 
