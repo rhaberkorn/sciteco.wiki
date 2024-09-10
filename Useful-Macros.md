@@ -26,7 +26,7 @@ The following macro implements indention of code blocks.
    One is implied if the argument is missing.
 2. The second argument is a repeat count (default is 1).
 
-For instance, `10m#it` will indent the next 10 lines.
+For instance, `10M#it` will indent the next 10 lines.
 
     @^U#it{
       "~1'U.i "~1'U.c
@@ -73,39 +73,41 @@ If clipboards are supported natively, rubbing out the macro call will indeed res
 
 ### Reformat Code Block
 
-The following macro - invoked `m#cf` - wraps [ClangFormat](http://clang.llvm.org/docs/ClangFormat.html) to format a block of code according to various coding styles. _Dot_ is always left at the equivalent position in the code after the formatting procedure. The binary is expected to be called `clang-format-3.6`, although this can be changed easily in the macro's definition. The macro also expects [jq](https://stedolan.github.io/jq/) to be in the executable PATH - it is used for parsing JSON emitted by ClangFormat. There should be packages for both tools for your favorite Linux distribution and the macro should work on Windows and obscure systems as well.
+The following macro - invoked `m#cf` - wraps [ClangFormat](http://clang.llvm.org/docs/ClangFormat.html) to format a block of code according to various coding styles. _Dot_ is always left at the equivalent position in the code after the formatting procedure. The binary is expected to be called `clang-format17`, although this can be changed easily in the macro's definition. The macro also expects [jq](https://stedolan.github.io/jq/) to be in the executable PATH - it is used for parsing JSON emitted by ClangFormat. There should be packages for both tools for your favorite Linux distribution and the macro should work on Windows and obscure systems as well.
 
 The coding style to use is specified by the global register `cf.style` (corresponding with ClangFormat's `-style` option). By default, a file `.clang-format` is looked up in all the parent directories to determine the settings, allowing you to add `.clang-format` files on a per-project basis. Using this scheme, default settings could for instance be placed in `~/.clang-format`.
 
-- With one argument, a block of code beginning at the current buffer position spanning a number of lines is reformatted. So `1m#cf` formats the next line, `0m#cf` formats the current line etc.
+- With one argument, a block of code beginning at the current buffer position spanning a number of lines is reformatted. So `1M#cf` formats the next line, `0M#cf` formats the current line etc.
 - With two arguments a block of code specified by a character range is formatted.
 
 In other words, the semantics are compatible e.g. with the `K` or `X` commands.
 
-    @^U[cf.style]'file'
-    @^U#cf{
-      U.l "~
-        !* line range *!
-        .U.[offset] .@ES/LINEFROMPOSITION//+Q.l@ES/POSITIONFROMLINE//-.U.[length]
-        Q.[length]"< Q.[length]%.[offset]^[ -1*Q.[length]U.[length] '
-      |
-        !* char range *!
-        U.[offset] Q.l-Q.[offset]U.[length]
-      '
-      .U.[cursor]
-      :Q*"> @EU.[filename]'-assume-filename=^E@*' | @^U.[filename]'' '
+```
+@^U[cf.style]'file'
+@^U#cf{
+  U.l "~
+    !* line range *!
+    ^EU.[offset] ^E@ES/LINEFROMPOSITION//+Q.l@ES/POSITIONFROMLINE//-^EU.[length]
+    Q.[length]"< Q.[length]%.[offset]$ -1*Q.[length]U.[length] '
+  |
+    !* char range *!
+    ^EU.[offset] Q.l^E-Q.[offset]U.[length]
+  '
+  ^EU.[cursor]
+  :Q*"> @EU.[filename]'-assume-filename=^E@*' | @^U.[filename]'' '
 
-      !* Disable EOL-conversion in pipes and enable UNIX98 shell emulation *!
-      EDU.e 16,128ED
+  !* Disable EOL-conversions and enable UNIX98 shell emulation *!
+  EDU.e 16,128ED
 
-      H@EC'clang-format-3.6 -offset=^E\.[offset] -length=^E\.[length] -cursor=^E\.[cursor] ^EQ.[filename] -style=^E@[cf.style]'
+  H@EC'clang-format17 -offset=^E\.[offset] -length=^E\.[length] -cursor=^E\.[cursor] ^EQ.[filename] -style=^E@[cf.style]'
 
-      !* first line contains new cursor (JSON-encoded) *!
-      J 1@EC'jq -r .Cursor' J\U.[cursor] K
-      Q.[cursor]J
+  !* first line contains new cursor (JSON-encoded) *!
+  J 1@EC'jq -r .Cursor' J\U.[cursor] K
+  Q.[cursor]:^EJ
 
-      Q.eED
-    }
+  Q.eED
+}
+```
 
 ### Show what Git-commit Changed a Line
 
@@ -165,7 +167,8 @@ It already contains some VCS integration in `sessions.tes`.
 
 The following macro allows spell checking via [aspell](http://aspell.net/).
 Unknown words, which are not in the `aspell.dicts` dictionaries, are underlined with squiggles on Gtk or highlighted on Curses.
-The `aspell.styles` registers restrict spell checking to individual lexer states.
+The `aspell.styles` registers restrict spell checking to individual lexer states
+based on the numeric lexer id.
 
 Currently, it must always be invoked manually, ie. by typing `M#sp`.
 Use `-M#sp` to clear all spell checking indicators.
@@ -180,7 +183,7 @@ Use `-M#sp` to clear all spell checking indicators.
   "~1'U.s
   2@ES/SETINDICATORCURRENT//$
   0EJ-1"=8|13',2@ES/INDICSETSTYLE//$
-  Z,0@ES/INDICATORCLEARRANGE//$
+  :^E,0@ES/INDICATORCLEARRANGE//$
   Q.s"S $$ '
 
   @ES/GETLEXER//U.#lx
@@ -192,13 +195,13 @@ Use `-M#sp` to clear all spell checking indicators.
     :M[aspell.styles.^E\.#lx],-1:<"~1;'U.s (-U.[styles.^E\.s])>
 
     !* Make sure that everything is already styled as we spell check per style: *!
-    Z,0@ES/COLOURISE//$
+    :^E,0@ES/COLOURISE//$
 
     .U.d J @^U.b"^"
     < .-Z"=1;' 0A-10"=
       :@EU.b"^J^^"
     |
-      .@ES/GETSTYLEINDEXAT//U.s
+      ^E@ES/GETSTYLEINDEXAT//U.s
       :Q.[styles.^E\.s]"F 0A | 32 ':@^U.b//
     ' :C;>
     Q.dJ
@@ -214,7 +217,7 @@ Use `-M#sp` to clear all spell checking indicators.
       0A-10"=
         %.l$
       | 0A-^^#"= !* word not found *!
-        2C .U.w W .-Q.wU.w C\U.o
+        2C ^EU.w W ^E-Q.wU.w C\U.o
         ]*
           Q.w,(Q.l@ES/POSITIONFROMLINE//+Q.o-1)@ES/INDICATORFILLRANGE//$
         [* @EQ.b//
@@ -224,7 +227,8 @@ Use `-M#sp` to clear all spell checking indicators.
 }
 ```
 
-**TODO:** It should be possible to invoke the spell checking macro automatically, at least when saving documents. Still, even then, it would not be undoable unless we add proper SciTECO commands for manipulating the indicators. This macro can also be significantly optimized.
+**TODO:** It should be possible to invoke the spell checking macro automatically, at least after buffers are dirtified.
+Still, even then, it would not be undoable unless we add proper SciTECO commands for manipulating the indicators. This macro can also be significantly optimized.
 
 ### Build/Make Project
 
@@ -239,13 +243,13 @@ Since SciTECO's current working directory is seldom the directory you want `make
         [_ @EQ*'' ZJ -:@S'/'"S 0,.X$ ' ]_
       '
       @EQ[make.output]'' HK
-      :@EC'LC_ALL=C make 2>&1'"S Q*U* '
+      :@EC'make 2>&1'"S Q*U* '
     ]$ }
 
 ### Close Current XML Tag
 
 The following macro closes the current XML tag "automatically" taking XML comments and CDATA-sections into account. I doubt however that it implements all the lexical rules of XML.
-The macro takes no arguments and can be invoked by calling `m#</`.
+The macro takes no arguments and can be invoked by calling `M#</`.
 
     @^U#</{
       [_ .U.i
@@ -265,7 +269,7 @@ The macro takes no arguments and can be invoked by calling `m#</`.
     }
 
 Here's a variant of the same functionality as a command line editing macro.
-Whenever you type `m#</`, the macro call at the end of the command line will be replaced with the insertion of the closing XML tag. If no appropriate tag could be found, it just rubs out the macro call.
+Whenever you type `M#</`, the macro call at the end of the command line will be replaced with the insertion of the closing XML tag. If no appropriate tag could be found, it just rubs out the macro call.
 
     @^U#</{
       <
@@ -298,11 +302,13 @@ This macro is useful for finding the next line that exceeds 80 (display) charact
 It leaves dot at the next best 81st column it finds.
 Note that Scintilla also allows you to set up visual hints to highlight long lines using [`SCI_SETEDGEMODE`](http://www.scintilla.org/ScintillaDoc.html#SCI_SETEDGEMODE) and related messages.
 
-    @^U#lc{ 
-      <LR .@ES/SCI_GETCOLUMN//-80">
-         81,0,.@ES/SCI_LINEFROMPOSITION//@ES/SCI_FINDCOLUMN//J 1;
-      ' L>
-    }
+```
+@^U#lc{ 
+  <LR ^E@ES/SCI_GETCOLUMN//-80">
+     81,(^E@ES/SCI_LINEFROMPOSITION//)@ES/SCI_FINDCOLUMN//:^EJ 1;
+  ' L>
+}
+```
 
 ### Delete Camel-Cased Word
 
