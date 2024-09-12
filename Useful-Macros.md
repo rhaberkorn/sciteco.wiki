@@ -15,13 +15,13 @@ When adding a macro to this page, please
 
 ### Indent Code Block
 
-The following macro implements indention of code blocks.
+The following macro implements indentation of code blocks.
 
 1. The first argument it pops from the stack is the number of lines to indent.
-   Indention is done according to Scintilla's indention policy, i.e. by using
+   indentation is done according to Scintilla's indentation policy, i.e. by using
    SciTECO's `^I` command.
    Empty lines are left empty.
-   Negative values remove one level of indention, handling hard as well as
+   Negative values remove one level of indentation, handling hard as well as
    soft tabs.
    One is implied if the argument is missing.
 2. The second argument is a repeat count (default is 1).
@@ -42,6 +42,23 @@ For instance, `10M#it` will indent the next 10 lines.
       '
       Q.pJ
     }
+
+Suppose you have an APL keyboard layout, you might want to define macros `M→` and `M←` for right and
+left indentation respectively:
+
+```
+@^U→{M#it}
+@^U←{"~1'*-1M#it}
+```
+
+To further simplify calling these macros, you might want to define the following key macros in the "start" state:
+
+```
+@^U[^K→]{m→} 1^_U[^K→]
+@^U[^K←]{m←} 1^_U[^K←]
+```
+
+This exposes the indentation as a single keypress of "→" or "←".
 
 ### Copy/Paste from Clipboard
 
