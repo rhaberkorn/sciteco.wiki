@@ -1,3 +1,5 @@
+If your question is not listed here, you can also ask it [under "Discussions"](https://github.com/rhaberkorn/sciteco/discussions/categories/q-a).
+
 # How to disable line numbers in the left margin?
 
 Line numbers are disabled by default (ie. if there is no profile or when starting with `--no-profile`).
