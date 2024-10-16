@@ -1,7 +1,7 @@
 # How to disable line numbers?
 
 Line numbers are disabled by default (ie. if there is no profile or when starting with `--no-profile`).
-If you have a `~/.teco_ini` based on the included [sample.teco_ini](https://github.com/rhaberkorn/sciteco/blob/master/sample.teco_ini), comment out or delete the following block ([line 24](https://github.com/rhaberkorn/sciteco/blob/d556aee67e615b48c25861741d28d103109235e3/sample.teco_ini#L24):
+If you have a `~/.teco_ini` based on the included [sample.teco_ini](https://github.com/rhaberkorn/sciteco/blob/master/sample.teco_ini), comment out or delete the following block ([line 24](https://github.com/rhaberkorn/sciteco/blob/d556aee67e615b48c25861741d28d103109235e3/sample.teco_ini#L24)):
 
 ```
     ! Set up margins !
