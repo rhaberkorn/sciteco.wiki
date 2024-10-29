@@ -8,6 +8,8 @@ These are only more or less maintained implementations, that will compile on mod
   Probably the most up-to-date incarnation of TECOC by Pete Siemsen, based on
   [prior work by Tom Almy](https://almy.us/teco.html).
 * [Andy Valencia's fork of TECO for Ultrix by Matt Fichtenbaum](https://sources.vsta.org:7100/teco/index)
+* [Tim E. Sneddon's port of TECO-32](https://github.com/tesneddon/tecox).
+  This is a true descendant of DEC TECO.
 * [Robin Haberkorn's Video TECO fork](https://github.com/rhaberkorn/videoteco-fork):
   Based on the [original upload of Video TECO by Paul Cantrell](https://sourceforge.net/projects/videoteco/),
   this evolved farther from the DEC-style TECOs and works more like an interactive editor.
