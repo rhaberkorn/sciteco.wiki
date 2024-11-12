@@ -15,3 +15,7 @@ These are only more or less maintained implementations, that will compile on mod
   this evolved farther from the DEC-style TECOs and works more like an interactive editor.
   This was the original inspiration for SciTECO and is largely obsoleted by it.
   I will still keep it compiling, though.
+
+## TECO Family Tree
+
+![TECO Family Tree](https://github.com/user-attachments/assets/cb78a629-7033-4b60-aa30-9029028d5781)
