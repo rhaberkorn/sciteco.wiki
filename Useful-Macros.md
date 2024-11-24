@@ -28,20 +28,20 @@ The following macro implements indentation of code blocks.
 
 For instance, `10M#it` will indent the next 10 lines.
 
-    @^U#it{
-      "~1'U.i "~1'U.c
-      .U.p
-      Q.i">
-        Q.i<
-          0A-10"N 0A-13"N Q.c<@^I//> ''
-        :L;>
-      |
-        -Q.i< Q.c<
-          0A-9"=D | @ES/GETTABWIDTH//<0A-^^ "N1;'D> '
-        > :L;>
-      '
-      Q.pJ
-    }
+```
+@^U#it{[:
+  "~1'U.i "~1'U.c
+  Q.i">
+    Q.i<
+      0A-10"N 0A-13"N Q.c<@^I//> ''
+    :L;>
+  |
+    -Q.i< Q.c<
+      0A-9"=D | @ES/GETTABWIDTH//<0A-^^ "N1;'D> '
+    > :L;>
+  '
+]:}
+```
 
 Suppose you have an APL keyboard layout, you might want to define macros `M→` and `M←` for right and
 left indentation respectively:
@@ -214,14 +214,14 @@ Use `-M#sp` to clear all spell checking indicators.
     !* Make sure that everything is already styled as we spell check per style: *!
     :^E,0@ES/COLOURISE//$
 
-    .U.d J @^U.b"^"
+    [: J @^U.b"^"
     < .-Z"=1;' 0A-10"=
       :@EU.b"^J^^"
     |
       ^E@ES/GETSTYLEINDEXAT//U.s
       :Q.[styles.^E\.s]"F 0A | 32 ':@^U.b//
     ' :C;>
-    Q.dJ
+    ]:
   '
 
   [* @EQ.b//
