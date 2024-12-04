@@ -60,6 +60,63 @@ To further simplify calling these macros, you might want to define the following
 
 This exposes the indentation as a single keypress of "→" or "←".
 
+### Structural Patterns: Apply Operations to Part of Buffer
+
+The following macro `M{` takes a line or character range (analogous to `Xq`) and stashes the given part of the buffer into a temporary Q-register.
+Dot is left at the beginning of this Q-register.
+When called without arguments, `M{` takes the entire last matched pattern (as by `^Y`).
+
+```
+0U[structs.len]
+@^U[{]{
+  "~ ^YU.tU.f |
+  U.t "~ .U.f ^E@ES/LINEFROMPOSITION//+Q.t@ES/POSITIONFROMLINE//^EU.t | U.f ' '
+
+  Q.fU[structs.^E\[structs.len].from] Q.tU[structs.^E\[structs.len].to]
+  Q.f,Q.tX[structs.^E\[structs.len]] @EQ[structs.^E\[structs.len]]//
+  %[structs.len]$
+}
+```
+
+The user is supposed to perform edit operations on this temporary buffer and eventually call the macro `M}`,
+which takes no arguments:
+
+```
+@^U[}]{
+  -%[structs.len]"=
+    Q*U*
+  |
+    -%[structs.len]$ @EQ[structs.^E\[structs.len]]// %[structs.len]$
+  '
+  .U..
+    Q[structs.^E\[structs.len].from]J
+    .-Q.."< :Q[structs.^E\[structs.len]]-Q[structs.^E\[structs.len].to]+Q[structs.^E\[structs.len].from]%..$ '
+    Q[structs.^E\[structs.len].from],Q[structs.^E\[structs.len].to]D
+    G[structs.^E\[structs.len]]
+  Q..J
+  !:FQ[structs.^E\[structs.len].] FQ[structs.^E\[structs.len]]!
+}
+```
+
+`M}` replaces the buffer range - specified by `M{` - with the contents of the temporary Q-register buffer.
+Calls to `M{` and `M}` can be nested.
+Code between `M{` and `M}` can be read as "to be applied on the given buffer range".
+This construct is particularly useful in situations where operations cannot easily be bound to a given range, especially search-replace operations.
+For instance `3M{ <@FR/^EM^ED/0/;> M}` will replace all integers with "0", but only in the _next 3 lines_, regardless of the fact that the search-replace operation can delete characters. This would be very cumbersome to script with a per-line loop.
+
+These macros are especially powerful after plain search commands (`S` or `N`) as the range to be extracted and edited defaults to the last search result.
+This effectively brings the power of [structural regular expressions](https://doc.cat-v.org/bell_labs/structural_regexps/se.pdf), as pioneered by the editor Sam, to SciTECO.
+For instance, `<@S/{^EM^N}}/; M{ <@FR/^EM^ED/0/;> M}>` will replace all integers with "0", but only within all braces.
+This could easily be adapted to perform operations on all _balanced_ braces, etc.
+You can also add reverse conditionals to restrict which matches are processed thanks to the power of the `^Y` command.
+For instance, `<@S/{^EM^N}}/; ^Y:@S/foo/"F M{ <@FR/^EM^ED/0/;> M} '>` will replace integers with "0" in all braces, that don't contain the string "foo". Note that a failing search will not overwrite the buffer ranges returned by `^Y`.
+
+* **FIXME:** This does not currently work when starting with the first `M{` while editing a Q-Register.
+  The corresponding `M}` will return to the last edited file buffer instead.
+  We cannot currently query and store which Q-Register is edited and not even whether any Q-Register is edited at all.
+* **FIXME:** This may leak global Q-registers until we implement the `FQ` (forget Q-Register) command.
+  But I don't expect this to be a problem in practice.
+
 ### Copy/Paste from Clipboard
 
 This is a wrapper for SciTECO's built-in clipboard support including a fallback for platforms where SciTECO does not support clipboards natively. This is especially useful on ncurses, as SciTECO only supports clipboard operations for the XTerm terminal emulator.
@@ -126,7 +183,7 @@ In other words, the semantics are compatible e.g. with the `K` or `X` commands.
 }
 ```
 
-### Show what Git-commit Changed a Line
+### Show which Git-commit Changed a Line
 
 This macro can be used to annotate the current buffer with commit information akin to [git-blame](https://git-scm.com/docs/git-blame).
 The shortened commit that changed a line will be shown in the margin next to the line number.
