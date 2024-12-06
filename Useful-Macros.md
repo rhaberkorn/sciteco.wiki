@@ -345,22 +345,24 @@ The macro takes no arguments and can be invoked by calling `M#</`.
 Here's a variant of the same functionality as a command line editing macro.
 Whenever you type `M#</`, the macro call at the end of the command line will be replaced with the insertion of the closing XML tag. If no appropriate tag could be found, it just rubs out the macro call.
 
-    @^U#</{
-      <
-        -@S'^N/>';
-        ! skip CDATA sections !
-        .-3,.:@S']]>'"S -@S'<![CDATA[' F< '
-        -@S'<'
-        ! skip comments !
-        0A-^^!"= F< '
-        0A-^^/"N-'%.l"<
-          .(@S'^E[ ,^I,>]'R.)X.n 1;
-        '
-      >
-      { -3D
-        :Q.n"> @I'I</^EQ.n>^[' '
-      }
-    }
+```
+@^U#</{
+  <
+    -@S'^N/>';
+    !* skip CDATA sections *!
+    3R ::@S']]>'"S -@S'<![CDATA[' F< '
+    -@S'<'
+    !* skip comments *!
+    0A-^^!"= F< '
+    0A-^^/"N-'%.l"<
+      .(@S'^E[ ,^I,>]'R.)X.n 1;
+    '
+  >
+  { -3D
+    :Q.n"> @I'I</^EQ.n>^[' '
+  }
+}
+```
 
 ### Skip Function
 
