@@ -329,10 +329,10 @@ The macro takes no arguments and can be invoked by calling `M#</`.
       [_ .U.i
       <
         -@S'^N/>';
-        ! skip CDATA sections !
-        .-3,.:@S']]>'"S -@S'<![CDATA[' F< '
+        !* skip CDATA sections *!
+        3R ::@S']]>'"S -@S'<![CDATA[' F< '
         -@S'<'
-        ! skip comments !
+        !* skip comments *!
         0A-^^!"= F< '
         0A-^^/"N-'%.l"<
           .(@S'^E[ ,^I,>]'R.)X.n 1;
