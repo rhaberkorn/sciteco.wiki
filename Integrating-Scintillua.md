@@ -1,5 +1,5 @@
-Here's an example of using Lexers from [Scintillua](https://orbitalquark.github.io/scintillua/).
-SciTECO does not have Scintillua compiled in, but can load external lexer libraries.
+This page documents how to use Lua-based lexers from [Scintillua](https://orbitalquark.github.io/scintillua/).
+SciTECO does not have Scintillua compiled in, but it supports loading external lexer libraries.
 You can download and extract [Scintillua releases](https://github.com/orbitalquark/scintillua/releases),
 which contain precompiled Windows and Linux 64-bit shared libraries.
 If there are no precompiled libraries, you can of course manually build Scintillua.
@@ -27,8 +27,8 @@ via Scintillua:
 }
 ```
 
-You must set the SCITECO_SCINTILLUA environment variable to point to the libscintillua.so shared library (or DLL).
-The SCITECO_SCINTILLUA_LEXERS environment variable should point to the location of Scintillua's `lexers/` subdirectory.
+You must set the `SCITECO_SCINTILLUA` environment variable to point to the libscintillua.so shared library (or DLL).
+The `SCITECO_SCINTILLUA_LEXERS` environment variable should point to the location of Scintillua's `lexers/` subdirectory.
 For instance:
 
     export SCITECO_SCINTILLUA_LEXERS=$HOME/scintillua_6.3/lexers
@@ -43,3 +43,4 @@ For instance:
   Lexilla lexers - it might be possible to write and possibly ship a generic Scintillua lexer file that
   makes use of Scintillua's included filename and hash-bang-line checks to configure all lexers that are
   supported by Scintillua.
+* Since the prebuilt Scintillua libraries are in the lexers/ subdirectory, perhaps we should default to the dirname of the library specified via `SCI_SETILEXER` when setting the scintillua.lexers property. You then wouldn't necessarily have to set the `SCITECO_SCINTILLUA_LEXERS` environment variable.
