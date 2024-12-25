@@ -94,7 +94,7 @@ which takes no arguments:
     Q[structs.^E\[structs.len].from],Q[structs.^E\[structs.len].to]D
     G[structs.^E\[structs.len]]
   Q..J
-  !:FQ[structs.^E\[structs.len].] FQ[structs.^E\[structs.len]]!
+  !!:FQ[structs.^E\[structs.len].] FQ[structs.^E\[structs.len]]
 }
 ```
 
@@ -139,7 +139,7 @@ If clipboards are supported natively, rubbing out the macro call will indeed res
         "~
           @EC'xclip -selection clipboard -out'
         |
-          ! EG will consume arguments on stack !
+          !* EG will consume arguments on stack *!
           @EG.n'xclip -selection clipboard -in >/dev/null'
         '
       '
@@ -209,8 +209,10 @@ You can call `-M[git.blame]` to hide the corresponding margins.
     @EQ*'' ZJ -@S'/' .,ZX.#bn 0,.X$
     @EQ.b'' H@EC'git blame --incremental --contents - ^E@.#bn'
 
-    !* Shorten _some_ hash to get a minimal display size, taking Git settings into account.
-       This size should be sufficient for all other hashes as well. *!
+    !*
+     * Shorten _some_ hash to get a minimal display size, taking Git settings into account.
+     * This size should be sufficient for all other hashes as well.
+     *!
     @EG.[HEAD]'git rev-parse --short HEAD'
 
     J< .-Z;
