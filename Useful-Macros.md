@@ -70,7 +70,7 @@ When called without arguments, `M{` takes the entire last matched pattern (as by
 0U[structs.len]
 @^U[{]{
   "~ ^YU.tU.f |
-  U.t "~ .U.f ^E@ES/LINEFROMPOSITION//+Q.t@ES/POSITIONFROMLINE//^EU.t | U.f ' '
+  U.t "~ .U.f ^E@ES/LINEFROMPOSITION//+Q.t@ES/POSITIONFROMLINE//:^EU.t | U.f ' '
 
   Q.fU[structs.^E\[structs.len].from] Q.tU[structs.^E\[structs.len].to]
   Q.f,Q.tX[structs.^E\[structs.len]] @EQ[structs.^E\[structs.len]]//
