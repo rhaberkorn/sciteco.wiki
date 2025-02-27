@@ -117,34 +117,6 @@ For instance, `<@S/{^EM^N}}/; ^Y:@S/foo/"F M{ <@FR/^EM^ED/0/;> M} '>` will repla
 * **FIXME:** This may leak global Q-registers until we implement the `FQ` (forget Q-Register) command.
   But I don't expect this to be a problem in practice.
 
-### Copy/Paste from Clipboard
-
-This is a wrapper for SciTECO's built-in clipboard support including a fallback for platforms where SciTECO does not support clipboards natively. This is especially useful on ncurses, as SciTECO only supports clipboard operations for the XTerm terminal emulator.
-It allows you to copy buffer contents into the main/default system clipboard or paste the clipboard at the current position.
-
-It requires the [xclip](http://sourceforge.net/projects/xclip/) tool to be installed for the fallback case. Your Linux distribution probably has a package for `xclip`.
-
-- Without arguments, the current clipboard is pasted
-- With one argument, a range of lines is copied to the clipboard.
-  Two arguments select a character range to be copied into the clipboard.
-  The arguments are passed through to the `X` or `EG` commands in case you wonder.
-  This form of the macro does not change the current document.
-
-If clipboards are supported natively, rubbing out the macro call will indeed restore the original clipboard contents. This does **not** happen when the `xclip` fallback has to be used.
-
-    @^U#xc{
-      :Q~">
-        "~ G~ | X~ '
-      |
-        "~
-          @EC'xclip -selection clipboard -out'
-        |
-          !* EG will consume arguments on stack *!
-          @EG.n'xclip -selection clipboard -in >/dev/null'
-        '
-      '
-    }
-
 ### Reformat Code Block
 
 The following macro - invoked `m#cf` - wraps [ClangFormat](http://clang.llvm.org/docs/ClangFormat.html) to format a block of code according to various coding styles. _Dot_ is always left at the equivalent position in the code after the formatting procedure. The binary is expected to be called `clang-format17`, although this can be changed easily in the macro's definition. The macro also expects [jq](https://stedolan.github.io/jq/) to be in the executable PATH - it is used for parsing JSON emitted by ClangFormat. There should be packages for both tools for your favorite Linux distribution and the macro should work on Windows and obscure systems as well.
@@ -405,3 +377,33 @@ It rubs out itself in the process. For instance if you have typed `cccccccccc` a
     @^U#cm{{
       -3D -AU.c <."=1;' -A-Q.c"N1;' -D %.n> Q.n\ Q.c@I//
     }}
+
+### Copy/Paste from Clipboard
+
+**NOTE: This macro is deprecated.** You can always use SciTECO's built-in clipboard support even on ncurses/UNIX. If OSC-52 clipboards are not supported by your terminal emulator, set [`$SCITECO_CLIPBOARD_SET` and `$SCITECO_CLIPBOARD_GET`](https://rhaberkorn.github.io/sciteco/sciteco.1.html#ENVIRONMENT) either in the environment or in `~/.teco_ini`. There is an example for xclip in [sample.teco_ini](https://github.com/rhaberkorn/sciteco/blob/master/sample.teco_ini).
+
+This is a wrapper for SciTECO's built-in clipboard support including a fallback for platforms where SciTECO does not support clipboards natively.
+It allows you to copy buffer contents into the main/default system clipboard or paste the clipboard at the current position.
+
+It requires the [xclip](http://sourceforge.net/projects/xclip/) tool to be installed for the fallback case. Your Linux distribution probably has a package for `xclip`.
+
+- Without arguments, the current clipboard is pasted
+- With one argument, a range of lines is copied to the clipboard.
+  Two arguments select a character range to be copied into the clipboard.
+  The arguments are passed through to the `X` or `EG` commands in case you wonder.
+  This form of the macro does not change the current document.
+
+If clipboards are supported natively, rubbing out the macro call will indeed restore the original clipboard contents. This does **not** happen when the `xclip` fallback has to be used.
+
+    @^U#xc{
+      :Q~">
+        "~ G~ | X~ '
+      |
+        "~
+          @EC'xclip -selection clipboard -out'
+        |
+          !* EG will consume arguments on stack *!
+          @EG.n'xclip -selection clipboard -in >/dev/null'
+        '
+      '
+    }
