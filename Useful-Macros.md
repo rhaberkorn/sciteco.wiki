@@ -341,7 +341,7 @@ Whenever you type `M#</`, the macro call at the end of the command line will be 
 ### Reflow Paragraph
 
 The following macro will reflow the current paragraph, so it fits into the columns previously configured with [`SCI_SETEDGECOLUMN`](https://scintilla.org/ScintillaDoc.html#SCI_SETEDGECOLUMN).
-If not edge column is configured, it defaults to 80 columns.
+If no edge column is configured, it defaults to 80 columns.
 You can also pass in line and character ranges (like for the `X` command).
 Dot is always left at the end of the reflowed range.
 
