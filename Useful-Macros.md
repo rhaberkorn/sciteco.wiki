@@ -338,6 +338,32 @@ Whenever you type `M#</`, the macro call at the end of the command line will be 
 }
 ```
 
+### Reflow Paragraph
+
+The following macro will reflow the current paragraph, so it fits into the columns previously configured with [`SCI_SETEDGECOLUMN`](https://scintilla.org/ScintillaDoc.html#SCI_SETEDGECOLUMN).
+If not edge column is configured, it defaults to 80 columns.
+You can also pass in line and character ranges (like for the `X` command).
+Dot is always left at the end of the reflowed range.
+
+This macro is especially useful when writing plain text files and emails.
+
+```
+@^U#rf{[_
+  "~
+    -:@S/^J^J/"F J ' .U.f @S/^J^J/R .U.t
+    Q.f,Q.t@X.p
+  |
+    @X.p
+  '
+  @ES/GETEDGECOLUMN//U.c Q.c"= 80U.c '
+  [* @EQ.p//
+  <@FR/^ES/ /;>
+  0L <Q.c:C; -W @I/^J/D>
+  ZJ -D @I/^J/
+  ]* G.p
+]_}
+```
+
 ### Skip Function
 
 Jumps to the end of the next "function" - actually just to the end of the next pair of balanced curly braces. This is more or less sufficient in many languages that use curly braces for code blocks.
