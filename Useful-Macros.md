@@ -348,14 +348,20 @@ Jumps to the end of the next "function" - actually just to the end of the next p
 
 ### Jump to next long line
 
-This macro is useful for finding the next line that exceeds 80 (display) characters - in case you want to break it into smaller lines.
-It leaves dot at the next best 81st column it finds.
+This macro is useful for finding the next line that exceeds a certain amount of characters - in case you want to break it into smaller lines.
+The column limit can be specified as a numeric parameter.
+If missing, it defaults to the [edge column](https://www.scintilla.org/ScintillaDoc.html#SCI_SETEDGECOLUMN) if previously set.
+Some lexers may set the edge columns to a sensible default.
+If no parameter is given, a limit of 80 characters is assumed.
+Dot is left at the next column after the limit.
+
 Note that Scintilla also allows you to set up visual hints to highlight long lines using [`SCI_SETEDGEMODE`](http://www.scintilla.org/ScintillaDoc.html#SCI_SETEDGEMODE) and related messages.
 
 ```
-@^U#lc{ 
-  <LR ^E@ES/SCI_GETCOLUMN//-80">
-     81,(^E@ES/SCI_LINEFROMPOSITION//)@ES/SCI_FINDCOLUMN//:^EJ 1;
+@^U#lc{
+  "~ @ES/GETEDGECOLUMN//U.c Q.c"= 80U.c ' | U.c '
+  <LR ^E@ES/SCI_GETCOLUMN//-Q.c">
+     Q.c+1,(^E@ES/SCI_LINEFROMPOSITION//)@ES/SCI_FINDCOLUMN//:^EJ 1;
   ' L>
 }
 ```
