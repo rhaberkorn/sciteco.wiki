@@ -346,6 +346,27 @@ Jumps to the end of the next "function" - actually just to the end of the next p
       <@S"^E[{,}]" -A-^^{"=1|-'%.n"=1;'>
     ) ]_ /
 
+### Join Lines
+
+SciTECO does not currently contain a command to join two lines (i.e. remove the line break).
+Fortunately, this operation is trivial to define as a macro.
+The following macro accepts an optional line index (1 by default). So `M#jn` joins the next line with the current one.
+`0M#jn` joins the current line with the previous one.
+
+```
+@^U#jn{
+  ^Q+.U.x Q.x-1,Q.xD
+}
+```
+
+If you have an APL keyboard layout, you may define the macro `M⊢` as well.
+It can be further be made a key macro in the "start" state, so pressing `⊢` will also be sufficient.
+
+```
+@^U⊢{M#jn}
+@^U[^K⊢]{m⊢} 1^_U[^K⊢]
+```
+
 ### Jump to next long line
 
 This macro is useful for finding the next line that exceeds a certain amount of characters - in case you want to break it into smaller lines.
