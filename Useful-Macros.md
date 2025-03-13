@@ -11,7 +11,7 @@ When adding a macro to this page, please
 - make sure the macro is valid SciTECO code, so it can be pasted into a SciTECO script file directly
 - try to avoid platform-dependencies and undesired side-effects, e.g. the search/replace registers should be backed up if you modify them, etc.
 
-**Warning:** The macros on this page might require a recent Git revision of SciTECO. The existing SciTECO release is very outdated. In other words, you will have to build SciTECO yourself to use them.
+**Warning:** The macros on this page might require a recent Git revision of SciTECO. The existing SciTECO releases might be too outdated. In other words, you may either have to try a [nightly build](https://github.com/rhaberkorn/sciteco/releases/tag/nightly) or [manually build SciTECO](https://github.com/rhaberkorn/sciteco/blob/master/INSTALL) to use them.
 
 ### Indent Code Block
 
