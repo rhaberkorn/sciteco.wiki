@@ -433,7 +433,7 @@ It rubs out itself in the process. For instance if you have typed `cccccccccc` a
 
 ### Copy/Paste from Clipboard
 
-**NOTE: This macro is deprecated.** You can always use SciTECO's built-in clipboard support even on ncurses/UNIX. If OSC-52 clipboards are not supported by your terminal emulator, set [`$SCITECO_CLIPBOARD_SET` and `$SCITECO_CLIPBOARD_GET`](https://rhaberkorn.github.io/sciteco/sciteco.1.html#ENVIRONMENT) either in the environment or in `~/.teco_ini`. There is an example for xclip in [sample.teco_ini](https://github.com/rhaberkorn/sciteco/blob/master/sample.teco_ini).
+**NOTE: This macro is deprecated.** You can always use SciTECO's built-in clipboard support even on ncurses/UNIX. If OSC-52 clipboards are not supported by your terminal emulator, set [`$SCITECO_CLIPBOARD_SET` and `$SCITECO_CLIPBOARD_GET`](https://rhaberkorn.github.io/sciteco/sciteco.1.html#ENVIRONMENT) either in the environment or in `~/.teco_ini`. There is an example for xclip in [fallback.teco_ini](https://github.com/rhaberkorn/sciteco/blob/8d8d62a108d6329049dac63f25c6119db6c44d12/fallback.teco_ini#L68).
 
 This is a wrapper for SciTECO's built-in clipboard support including a fallback for platforms where SciTECO does not support clipboards natively.
 It allows you to copy buffer contents into the main/default system clipboard or paste the clipboard at the current position.
