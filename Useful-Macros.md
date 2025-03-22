@@ -179,7 +179,7 @@ You can call `-M[git.blame]` to hide the corresponding margins.
   EDU.e 16,128ED
   [*[_[$
     @EQ*'' ZJ -@S'/' .,ZX.#bn 0,.X$
-    @EQ.b'' H@EC'git blame --incremental --contents - ^E@.#bn'
+    @EQ.b'' H@EC'git blame --incremental --contents - -- ^E@.#bn'
 
     !*
      * Shorten _some_ hash to get a minimal display size, taking Git settings into account.
@@ -188,7 +188,7 @@ You can call `-M[git.blame]` to hide the corresponding margins.
     @EG.[HEAD]'git rev-parse --short HEAD'
 
     J< .-Z;
-      .U.h 2WC\U.s WC\U.l
+      .U.h 2W\U.s W\U.l
       Q.l< Q.h,Q.h+:Q.[HEAD]-1X.[margin.^E\.s] %.s>
       @S'^Jfilename ' L
     >
@@ -265,7 +265,7 @@ Use `-M#sp` to clear all spell checking indicators.
       0A-10"=
         %.l$
       | 0A-^^#"= !* word not found *!
-        2C ^EU.w W ^E-Q.wU.w C\U.o
+        2C ^EU.w W ^E-1-Q.wU.w \U.o
         ]*
           Q.w,(Q.l@ES/POSITIONFROMLINE//+Q.o-1)@ES/INDICATORFILLRANGE//$
         [* @EQ.b//
@@ -358,7 +358,7 @@ This macro is especially useful when writing plain text files and emails.
   @ES/GETEDGECOLUMN//U.c Q.c"= 80U.c '
   [* @EQ.p//
   <@FR/^ES/ /;>
-  0L <Q.c:C; -W @I/^J/D>
+  0L <Q.c:C; P-D @I/^J/>
   ZJ -D @I/^J/
   ]* G.p
 ]_}
