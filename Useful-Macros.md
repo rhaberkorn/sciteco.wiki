@@ -413,6 +413,37 @@ Note that Scintilla also allows you to set up visual hints to highlight long lin
 }
 ```
 
+### Hex Mode
+
+The following macro turns SciTECO into something like a hex editor
+for editing binary files.
+You should probably launch it with `sciteco -8`.
+
+Executing `M#hx` displays all non-alphanumeric characters
+in the buffer with special hexadecimal character representations.
+If called as `1M#hx` all bytes are displayed with hexadecimal
+representations.
+
+```
+@^U#hx{
+  "~0'U.a
+  0EE 1@ES/SETVIEWEOL//$
+  !!2@ES/SETWRAPMODE//$
+  @ES/SETREPRESENTATION/^@00/$
+  @^U.x/0/ !* padding *!
+  254<
+    %.x-16"= @^U.x// '
+    Q.a"= Q.x"R F> ' '
+    16^R @ES/SETREPRESENTATION/^EU.x^@^EQ.x^E\.x/$ ^D
+  >
+}
+```
+
+**FIXME:** Scintilla will display EOL bytes, but still break lines after them.
+Furthermore, it does not currently show tab characters as `09`.
+Enabling per-character line wrapping is unfortunately very slow.
+Scintilla generally has a performance problem with excessively long lines.
+
 ### Delete Camel-Cased Word
 
 Deletes the next camel-cased word beginning at the current buffer position.
