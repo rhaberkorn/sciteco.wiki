@@ -421,12 +421,12 @@ You should probably launch it with `sciteco -8`.
 
 Executing `M#hx` displays all non-alphanumeric characters
 in the buffer with special hexadecimal character representations.
-If called as `1M#hx` all bytes are displayed with hexadecimal
+If called as `-M#hx` all bytes are displayed with hexadecimal
 representations.
 
 ```
 @^U#hx{
-  "~0'U.a
+  "~1'U.a
   0EE
   3@ES/SETLAYOUTCACHE//$ 1000@ES/SETLAYOUTTHREADS//$ !* cache entire document *!
   1@ES/SETVIEWEOL//$
@@ -435,7 +435,7 @@ representations.
   @^U.x/0/ !* padding *!
   254<
     %.x-16"= @^U.x// '
-    Q.a"= Q.x"R F> ' '
+    Q.a"F Q.x"R F> ' '
     16^R @ES/SETREPRESENTATION/^EU.x^@^EQ.x^E\.x/$ ^D
   >
 }
