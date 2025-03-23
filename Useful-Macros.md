@@ -385,6 +385,17 @@ The following macro accepts an optional line index (1 by default). So `M#jn` joi
 }
 ```
 
+This gets slightly more complicated if you would like to insert a space between joined lines if there
+is no space around the line break:
+
+```
+@^U#jn{
+  %.l (.U..) L -D
+  0A-^^ "N -A-^^ "N @I/ / Q..J $$ ' '
+  Q..-.">-1|0'%..J
+}
+```
+
 If you have an APL keyboard layout, you may define the macro `M⊢` as well.
 It can be further be made a key macro in the "start" state, so pressing `⊢` will also be sufficient.
 
