@@ -427,7 +427,9 @@ representations.
 ```
 @^U#hx{
   "~0'U.a
-  0EE 1@ES/SETVIEWEOL//$
+  0EE
+  3@ES/SETLAYOUTCACHE//$ 1000@ES/SETLAYOUTTHREADS//$ !* cache entire document *!
+  1@ES/SETVIEWEOL//$
   !!2@ES/SETWRAPMODE//$
   @ES/SETREPRESENTATION/^@00/$
   @^U.x/0/ !* padding *!
@@ -442,7 +444,7 @@ representations.
 **FIXME:** Scintilla will display EOL bytes, but still break lines after them.
 Furthermore, it does not currently show tab characters as `09`.
 Enabling per-character line wrapping is unfortunately very slow.
-Scintilla generally has a performance problem with excessively long lines.
+Scintilla generally has a performance problem with [excessively long lines](https://github.com/rhaberkorn/sciteco/wiki/Frequently-Asked-Questions-(FAQ)#editing-files-with-very-long-lines-is-slow).
 
 ### Delete Camel-Cased Word
 
