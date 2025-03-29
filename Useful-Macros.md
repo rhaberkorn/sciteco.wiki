@@ -401,7 +401,7 @@ It can be further be made a key macro in the "start" state, so pressing `§` wil
 
 ```
 @^U§{M#jn}
-@^U[^K§]{m⊢} 1^_U[^K§]
+@^U[^K§]{m§} 1^_U[^K§]
 ```
 
 ### Jump to next long line
