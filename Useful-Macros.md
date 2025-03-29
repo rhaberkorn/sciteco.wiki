@@ -396,12 +396,12 @@ is no space around the line break:
 }
 ```
 
-If you have an APL keyboard layout, you may define the macro `M⊢` as well.
-It can be further be made a key macro in the "start" state, so pressing `⊢` will also be sufficient.
+If you have a German keyboard layout, you may define the macro `M§` as well.
+It can be further be made a key macro in the "start" state, so pressing `§` will also be sufficient.
 
 ```
-@^U⊢{M#jn}
-@^U[^K⊢]{m⊢} 1^_U[^K⊢]
+@^U§{M#jn}
+@^U[^K§]{m⊢} 1^_U[^K§]
 ```
 
 ### Jump to next long line
