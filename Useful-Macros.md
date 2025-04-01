@@ -349,17 +349,12 @@ This macro is especially useful when writing plain text files and emails.
 
 ```
 @^U#rf{[_
-  "~
-    -:@S/^J^J/"F J ' .U.f @S/^J^J/R .U.t
-    Q.f,Q.t@X.p
-  |
-    @X.p
-  '
+  "~ -:@S/^J^J/"F J ' .,:@S/^J^J/"S.-1|Z' '@X.p
   @ES/GETEDGECOLUMN//U.c Q.c"= 80U.c '
   [* @EQ.p//
   <@FR/^ES/ /;>
-  0L <Q.c:C; P-D @I/^J/>
-  ZJ -D @I/^J/
+  J <Q.c:C; -@FR/ /^J/;>
+  ZJR ::@FR/ /^J/$
   ]* G.p
 ]_}
 ```
