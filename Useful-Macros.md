@@ -380,15 +380,15 @@ The following macro accepts an optional line index (1 by default). So `M#jn` joi
 }
 ```
 
-This gets slightly more complicated if you would like to insert a space between joined lines if there
-is no space around the line break:
+This gets slightly more complicated if you would like to ensure that there is always
+a single space around the lines after joining:
 
 ```
-@^U#jn{
-  %.l (.U..) L -D
-  0A-^^ "N -A-^^ "N @I/ / Q..J $$ ' '
-  Q..-.">-1|0'%..J
-}
+@^U#jn{[_
+  %.l (.U..) LB
+  @FD/^E[^EM ,]^J^ES/ Q.l-1"<^S+1%..$' @I/ /
+  Q..J
+]_}
 ```
 
 If you have a German keyboard layout, you may define the macro `M§` as well.
