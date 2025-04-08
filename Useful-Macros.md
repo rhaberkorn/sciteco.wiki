@@ -352,9 +352,9 @@ This macro is especially useful when writing plain text files and emails.
   "~ -:@S/^J^J/"F J ' .,:@S/^J^J/"S.-1|Z' '@X.p
   @ES/GETEDGECOLUMN//U.c Q.c"= 80U.c '
   [* @EQ.p//
-  <@FR/^ES/ /;>
-  J <Q.c:C; -@FR/ /^J/;>
-  ZJR ::@FR/ /^J/$
+  <@FS/^ES/ /;>
+  J <Q.c:C; -@FS/ /^J/;>
+  ZJR ::@FS/ /^J/$
   ]* G.p
 ]_}
 ```
