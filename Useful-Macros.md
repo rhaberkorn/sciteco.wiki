@@ -47,7 +47,7 @@ Suppose you have an APL keyboard layout, you might want to define macros `M→` 
 left indentation respectively:
 
 ```
-@^U→{M#it}
+@^U→{:M#it}
 @^U←{"~1'*-1M#it}
 ```
 
