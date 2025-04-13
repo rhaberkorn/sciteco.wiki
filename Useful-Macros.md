@@ -381,14 +381,20 @@ The following macro accepts an optional line index (1 by default). So `M#jn` joi
 }
 ```
 
-Perhaps more useful would be joining a number of lines
+Perhaps more useful would be joining a number of following or previous lines
 while normalizing the spaces around the line break.
+`M#jn` should join the current with the next line,
+while `2M#jn` joins the next 2 lines.
+`-M#jn` would join the current with the previous line and so on.
 This could be done with the following macro:
 
 ```
-@^U#jn{[_[:
-  %.l<@FS/^E[^EM ,]^J^ES/ /;>
-]:]_}
+@^U#jn{[_
+  %.l (.U..) "<-'Q.l<
+    Q.l"<-'@FD/^E[^EM ,]^J^E[^ES,]/; Q.l"< ^S+1%..$ ' @I/ /
+  >
+  Q..J
+]_}
 ```
 
 If you have a German keyboard layout, you may define the macro `M§` as well.
@@ -398,8 +404,6 @@ It can be further be made a key macro in the "start" state, so pressing `§` wil
 @^U§{:M#jn}
 @^U[^K§]{m§} 1^_U[^K§]
 ```
-
-**FIXME:** This macro should support joining *n* previous lines as well.
 
 ### Jump to next long line
 
