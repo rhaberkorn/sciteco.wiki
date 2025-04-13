@@ -39,8 +39,9 @@ For instance:
 * The semantics of `SCI_NAMEOFSTYLE` had to be tweaked. 
   Instead, it would be better to have a variant of `ES` that allows returning strings into Q-Registers,
   so the lexer scripts can build a style-id-to-name map.
-* If we had a way to set lexer properties via `SCI_SETPROPERTY` - which would also be useful to configure regular
-  Lexilla lexers - it might be possible to write and possibly ship a generic Scintillua lexer file that
-  makes use of Scintillua's included filename and hash-bang-line checks to configure all lexers that are
-  supported by Scintillua.
+* It might be possible to write and possibly ship a generic Scintillua lexer file that
+  makes use of Scintillua's included [filename and hash-bang-line checks](https://orbitalquark.github.io/scintillua/manual.html#using-scintillua-with-other-apps) to configure all lexers that are
+  supported by Scintillua. This requires:
+  * [x] Support of `SCI_SETPROPERTIES` - we need to be able to pass two strings to Scintilla messages.
+  * [ ] Support for storing Scintilla message string results into Q-registers. Should automatically use the common idiom of first querying the string length with a NULL pointer. If we had this, we could also undo the `SCI_NAMEOFSTYLE` workaround above.
 * Since the prebuilt Scintillua libraries are in the lexers/ subdirectory, perhaps we should default to the dirname of the library specified via `SCI_SETILEXER` when setting the scintillua.lexers property. You then wouldn't necessarily have to set the `SCITECO_SCINTILLUA_LEXERS` environment variable.
