@@ -381,24 +381,25 @@ The following macro accepts an optional line index (1 by default). So `M#jn` joi
 }
 ```
 
-This gets slightly more complicated if you would like to ensure that there is always
-a single space around the lines after joining:
+Perhaps more useful would be joining a number of lines
+while normalizing the spaces around the line break.
+This could be done with the following macro:
 
 ```
-@^U#jn{[_
-  %.l (.U..) LB
-  @FD/^E[^EM ,]^J^ES/ Q.l-1"<^S+1%..$' @I/ /
-  Q..J
-]_}
+@^U#jn{[_[:
+  %.l<@FS/^E[^EM ,]^J^ES/ /;>
+]:]_}
 ```
 
 If you have a German keyboard layout, you may define the macro `M§` as well.
 It can be further be made a key macro in the "start" state, so pressing `§` will also be sufficient.
 
 ```
-@^U§{M#jn}
+@^U§{:M#jn}
 @^U[^K§]{m§} 1^_U[^K§]
 ```
+
+**FIXME:** This macro should support joining *n* previous lines as well.
 
 ### Jump to next long line
 
