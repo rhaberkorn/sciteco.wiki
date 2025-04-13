@@ -343,19 +343,20 @@ Whenever you type `M#</`, the macro call at the end of the command line will be 
 The following macro will reflow the current paragraph, so it fits into the columns previously configured with [`SCI_SETEDGECOLUMN`](https://scintilla.org/ScintillaDoc.html#SCI_SETEDGECOLUMN).
 If no edge column is configured, it defaults to 80 columns.
 You can also pass in line and character ranges (like for the `X` command).
-Dot is always left at the end of the reflowed range.
+Dot is always left at the current point in the reflowed range.
 
 This macro is especially useful when writing plain text files and emails.
 
 ```
 @^U#rf{[_
-  "~ -:@S/^J^J/"F J ' .,:@S/^J^J/"S.-1|Z' '@X.p
+  (.U..)
+  "~ -:@S/^J^J/"F J ' .,(:@S/^J^J/"SR.|Z') '@X.p .U.p
   @ES/GETEDGECOLUMN//U.c Q.c"= 80U.c '
   [* @EQ.p//
-  <@FS/^ES/ /;>
+  <@FD/^ES/; Q.p+.-Q.."< ^S+1%..$ ' @I/ />
   J <Q.c:C; -@FS/ /^J/;>
   ZJR ::@FS/ /^J/$
-  ]* G.p
+  ]* G.p Q..J
 ]_}
 ```
 
