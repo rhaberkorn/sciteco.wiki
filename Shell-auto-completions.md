@@ -4,6 +4,8 @@
 
 To enable auto completions on [Zsh](https://www.zsh.org/), add the following for instance to `~/.zshrc`:
 
-```shell
+```
+autoload -Uz compinit compdef
+compinit
 compdef _gnu_generic sciteco gsciteco
 ```
