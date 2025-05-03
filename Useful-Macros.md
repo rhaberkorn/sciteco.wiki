@@ -458,6 +458,28 @@ Furthermore, it does not currently show tab characters as `09`.
 Enabling per-character line wrapping is unfortunately very slow.
 Scintilla generally has a performance problem with [excessively long lines](https://github.com/rhaberkorn/sciteco/wiki/Frequently-Asked-Questions-(FAQ)#editing-files-with-very-long-lines-is-slow).
 
+### Detach Buffer
+
+This macro opens the current buffer in a separate window at the same position (using [`opener.tes`](https://github.com/rhaberkorn/sciteco/blob/master/lib/opener.tes)) and closes the current buffer afterwards.
+It will fail if the current buffer is _modified_.
+Effectively, it will "detach" the current buffer into an external window.
+
+You may have to tweak the `detach.newwin` register to your terminal emulator of choice (e.g. `xterm -c sciteco`).
+You could also match on $TERM to set different values (as in `:@EN/xterm*/^EQ[$TERM]/"T @^U[detach.newwin]"xterm -c sciteco" '`).
+This version of the macro works only on UNIX/Linux, but it may be possible to tweak it for Windows using the `start` command.
+
+```
+0EJ-2"=
+  @^U[detach.newwin]'gsciteco'
+|
+  @^U[detach.newwin]'st sciteco'
+'
+@^U#dt{
+  [*].b ^E@ES/LINEFROMPOSITION//+1U.l ^E@ES/GETCOLUMN//+1U.c EF
+  @EC'^EQ[detach.newwin] +^E\.l,^E\.c ^E@.b &'
+}
+```
+
 ### Delete Camel-Cased Word
 
 Deletes the next camel-cased word beginning at the current buffer position.
