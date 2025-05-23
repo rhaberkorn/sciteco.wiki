@@ -237,7 +237,7 @@ Use `-M#sp` to clear all spell checking indicators.
   @ES/GETLEXER//U.#lx
   :Q[aspell.styles.^E\.#lx]-1"<
     !* spellcheck everything *!
-    HX.b [* @EQ.b// J<@EI"^" :L;> ]*
+    HX.b [* @EQ.b// J<@I"^^" :L;> ]*
   |
     !* spell check per style *!
     :M[aspell.styles.^E\.#lx],-1:<"~1;'U.s (-U.[styles.^E\.s])>
